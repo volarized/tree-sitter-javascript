@@ -214,8 +214,9 @@ module.exports = grammar({
       )),
     ),
 
+    // A module export name is any identifier name, reserved words included.
     _module_export_name: $ => choice(
-      $.identifier,
+      reserved('properties', $.identifier),
       $.string,
       'default',
     ),
